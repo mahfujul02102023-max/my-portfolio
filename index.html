@@ -919,10 +919,22 @@
     transition: all 0.3s;
   }
 
-  .pub-item:nth-child(2) { border-left-color: var(--teal); }
-  .pub-item:nth-child(3) { border-left-color: var(--violet); }
-  .pub-item:nth-child(4) { border-left-color: var(--gold); }
-  .pub-item:nth-child(5) { border-left-color: var(--pink); }
+  .pub-item:nth-child(5n+2) { border-left-color: var(--teal); }
+  .pub-item:nth-child(5n+3) { border-left-color: var(--violet); }
+  .pub-item:nth-child(5n+4) { border-left-color: var(--gold); }
+  .pub-item:nth-child(5n+5) { border-left-color: var(--pink); }
+
+  .pub-group-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 2.2rem 0 1rem;
+  }
+
+  .pub-item .pub-journal strong { font-style: normal; font-weight: 600; color: var(--text); }
 
   .pub-item:hover {
     transform: translateX(6px);
@@ -1932,30 +1944,46 @@
   </div>
   <h2 class="section-title reveal">Publications & <span style="color:var(--pink);">Conference</span></h2>
   <p class="section-subtitle reveal">Peer-reviewed journals and conference presentations advancing materials science and sustainability research.</p>
+  <h3 class="pub-group-title reveal">Journal Articles</h3>
   <ul class="pub-list">
     <li class="pub-item reveal">
-      <h4>Clean Air Act Compliance Issues with Implications for Renewable Energy Policy: A Comparative Study</h4>
-      <div class="pub-journal">Islam, M.M., Thompson, J., Kumar, K., Panhwar, I., & Iqbal, M.A. — J. Int. Environmental Application and Science, 21(1), 40–51, 2026</div>
+      <h4>Pretreatment Strategy for Blending OFMSW–Agricultural Residue for Fermentable Sugar Recovery: Synergies, Limitations, and Feasibility Perspective</h4>
+      <div class="pub-journal"><strong>Islam, M.M.</strong>, Kumar, K., Cheng, M.H., McDonald, A.G., Ding, L., Lin, Y., &amp; Tu, M. — Bioresources and Bioproducts, 2(2), 9, 2026</div>
     </li>
     <li class="pub-item reveal reveal-delay-1">
-      <h4>Pretreatment Strategies for Enhanced Fermentable Sugar Recovery from Composite Lignocellulosic Feedstocks</h4>
-      <div class="pub-journal">Islam, M.M., Kumar, K., Ding, L., & Cheng, M.H. — 2025 AIChE Annual Meeting (Conference Presentation)</div>
+      <h4>AI-Enabled Digitalization and Environmental Practices in Municipal Waste Management: Pathways to Climate Sustainability in Pakistan</h4>
+      <div class="pub-journal">Iqbal, M.A., Sabir, A.M., Kumar, K., &amp; <strong>Islam, M.M.</strong> — Environmental Management, 76(8), 264, 2026</div>
     </li>
     <li class="pub-item reveal reveal-delay-2">
-      <h4>Study and Characterization of Rice Husk Ash with Polyester Resin Composite</h4>
-      <div class="pub-journal">MD MAHFUJUL ISLAM et al. — Daffodil International University Journal of Science and Technology, Vol. 11, Issue 1, 2016</div>
+      <h4>Clean Air Act Compliance Issues with Implications for Renewable Energy Policy: A Comparative Study</h4>
+      <div class="pub-journal"><strong>Islam, M.M.</strong>, Thompson, J., Kumar, K., Panhwar, I., &amp; Iqbal, M.A. — J. Int. Environmental Application and Science, 21(1), 40–51, 2026</div>
     </li>
     <li class="pub-item reveal">
-      <h4>Physical, Mechanical, and Thermal Properties of Sand Reinforced Polyester Resin Composite</h4>
-      <div class="pub-journal">MD MAHFUJUL ISLAM et al. — Int. Letters of Chemistry, Physics and Astronomy, Vol. 56, pp 123–129, 2015</div>
+      <h4>Study and Characterization of Rice Husk Ash with Polyester Resin Composite</h4>
+      <div class="pub-journal"><strong>Islam, M.M.</strong>, et al. — Daffodil International University Journal of Science and Technology, 11(1), 2016</div>
+    </li>
+    <li class="pub-item reveal reveal-delay-1">
+      <h4>Photoluminescence in Analysis of Surface and Interfaces of Semiconductor Nanostructures</h4>
+      <div class="pub-journal"><strong>Islam, M.M.</strong> — International Letters of Chemistry, Physics and Astronomy, 57, 103, 2015</div>
     </li>
     <li class="pub-item reveal reveal-delay-2">
-      <h4>Photoluminescence in Analysis of Surface and Interfaces of Semiconductor Nanostructures</h4>
-      <div class="pub-journal">MD MAHFUJUL ISLAM et al. — Int. Letters of Chemistry, Physics and Astronomy, Vol. 57, pp 102–113, 2015</div>
+      <h4>Physical, Mechanical and Thermal Properties of Sand Reinforced Polyester Resin Composite</h4>
+      <div class="pub-journal"><strong>Islam, M.M.</strong>, Kabir, M.A., Kabir, H., Ahmed, F., &amp; Gafur, M.A. — International Letters of Chemistry, Physics and Astronomy, 56, 99–103, 2015</div>
     </li>
     <li class="pub-item reveal">
       <h4>Study on Physio-Mechanical Properties of Rice Husk Ash Polyester Resin Composite</h4>
-      <div class="pub-journal">MD MAHFUJUL ISLAM et al. — Int. Letters of Chemistry, Physics and Astronomy, Vol. 53, pp 95–105, 2015</div>
+      <div class="pub-journal"><strong>Islam, M.M.</strong>, Kabir, H., Gafur, M.A., Bhuiyan, M.M.R., Kabir, M.A., Qadir, M.R., et al. — International Letters of Chemistry, Physics and Astronomy, 2015</div>
+    </li>
+  </ul>
+  <h3 class="pub-group-title reveal">Conference Presentations</h3>
+  <ul class="pub-list">
+    <li class="pub-item reveal">
+      <h4>Synergistic Biomass Blending: Acid-Assisted Hydrothermal Pretreatment of OFMSW and Corn Stover to Enhance Cellulosic Sugar Recovery</h4>
+      <div class="pub-journal"><strong>Islam, M.M.</strong>, Cheng, M.H., McDonald, A.G., Wu, S., Ding, L., &amp; Tu, M. — 2026 ASABE Annual International Meeting (Oral Presentation)</div>
+    </li>
+    <li class="pub-item reveal reveal-delay-1">
+      <h4>Pretreatment Strategies for Enhanced Fermentable Sugar Recovery from Composite Lignocellulosic Feedstocks</h4>
+      <div class="pub-journal"><strong>Islam, M.M.</strong>, Kumar, K., Ding, L., &amp; Cheng, M.H. — 2025 AIChE Annual Meeting (Conference Presentation)</div>
     </li>
   </ul>
 </section>
