@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ResearchHub — by Md Mahfujul Islam</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#f8f8f6;color:#1a1a1a;font-family:'IBM Plex Sans',sans-serif;display:flex;flex-direction:column}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:3px}
+
+header{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e5e0;background:#fff;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center}
+.logo-text{font-weight:800;font-size:18px;letter-spacing:-.03em}
+.badge{font-size:9px;font-weight:700;background:#22c55e;color:#fff;padding:2px 7px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+
+#main{flex:1;overflow-y:auto}
+
+/* Home */
+#home{max-width:640px;margin:0 auto;padding:50px 24px;display:flex;flex-direction:column;align-items:center}
+.hero-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 4px 16px rgba(99,102,241,.3)}
+#home h1{font-size:32px;font-weight:800;letter-spacing:-.04em;text-align:center;margin-bottom:10px;font-family:'Source Serif 4',Georgia,serif}
+#home .sub{color:#888;font-size:15px;text-align:center;max-width:500px;line-height:1.6;margin-bottom:8px}
+.checks{display:flex;gap:16px;margin-bottom:36px;font-size:12px;color:#999;flex-wrap:wrap;justify-content:center}
+.search-box{width:100%;display:flex;gap:8px;background:#fff;border-radius:14px;padding:4px 4px 4px 16px;border:1px solid #e5e4e0;box-shadow:0 2px 12px rgba(0,0,0,.04);align-items:center;transition:border-color .2s}
+.search-box:focus-within{border-color:#c7d2fe}
+.search-box input{flex:1;background:none;border:none;outline:none;font-size:15px;padding:14px 0;color:#1a1a1a;font-family:inherit}
+.search-box input::placeholder{color:#bbb}
+.sbtn{border:none;border-radius:10px;padding:12px 24px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s}
+.sbtn.on{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.sbtn.off{background:#e5e5e5;cursor:default}
+.chips{margin-top:32px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:#fff;border:1px solid #e5e4e0;padding:8px 14px;border-radius:99px;font-size:12px;color:#666;cursor:pointer;transition:all .15s;font-family:inherit}
+.chip:hover{border-color:#6366f1;color:#6366f1}
+
+/* Loading */
+#loadingArea{display:none;max-width:640px;margin:60px auto;text-align:center}
+.ld{display:inline-flex;align-items:center;gap:10px;color:#6366f1;font-size:14px;font-weight:600}
+.spinner{width:18px;height:18px;border:2.5px solid #c7d2fe;border-top-color:#6366f1;border-radius:50%;animation:spin .7s linear infinite}
+
+/* Results */
+#resultsArea{display:none;max-width:820px;margin:0 auto;padding:20px 20px 60px}
+.search-sm{margin-bottom:16px;border-radius:12px;padding:4px 4px 4px 14px}
+.search-sm input{padding:10px 0;font-size:14px}
+.sbtn-sm{padding:8px 18px;font-size:13px;border-radius:8px}
+.stats{margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#444}
+.kw-badge{font-size:11px;color:#6366f1;background:#eef2ff;padding:3px 10px;border-radius:99px;font-weight:600}
+.err-msg{background:#fef2f2;border:1px solid #fecaca;color:#dc2626;padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:12px}
+
+/* Paper card */
+.paper{border-radius:14px;border:1px solid #e5e4e0;background:#fff;margin-bottom:10px;transition:all .25s;overflow:hidden}
+.paper.selected{border:2px solid #6366f1;background:#fafaff;box-shadow:0 4px 16px rgba(99,102,241,.12)}
+.paper-inner{padding:16px 18px}
+.paper-top{display:flex;gap:12px;align-items:flex-start}
+.p-idx{font-size:13px;font-weight:800;color:#6366f1;min-width:26px;background:#eef2ff;border-radius:6px;text-align:center;padding:2px 0}
+.p-body{flex:1}
+.p-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.src-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.b-openalex{background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}
+.b-arxiv{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+.b-crossref{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+.b-semantic{background:#fefce8;color:#a16207;border:1px solid #fde68a}
+.p-year{font-size:11px;color:#888;font-weight:600}
+.p-cites{font-size:11px;color:#f59e0b;font-weight:600}
+.p-pdf-tag{font-size:10px;color:#16a34a;font-weight:700;background:#f0fdf4;padding:1px 6px;border-radius:99px}
+.p-title{font-size:15.5px;font-weight:700;color:#1a1a1a;text-decoration:none;line-height:1.4;display:block;margin-bottom:4px;font-family:'Source Serif 4',Georgia,serif}
+.p-title:hover{color:#6366f1}
+.p-authors{font-size:12px;color:#999;margin-bottom:2px}
+.p-journal{font-size:11.5px;color:#bbb;font-style:italic;margin-bottom:6px}
+
+/* Highlight box */
+.highlight-box{margin:10px 0;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#fffbeb,#fef9c3);border:1px solid #fde68a}
+.hl-label{font-size:10px;font-weight:800;color:#92400e;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.hl-sentence{font-size:13.5px;color:#44403c;line-height:1.7;margin:4px 0;font-family:'Source Serif 4',Georgia,serif}
+mark{background:linear-gradient(120deg,#fef08a,#fde047);padding:1px 3px;border-radius:3px;font-weight:600;color:#1a1a1a}
+
+.tldr-box{margin:8px 0;padding:10px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0}
+.tldr-label{font-size:10px;font-weight:800;color:#16a34a;text-transform:uppercase;letter-spacing:.06em}
+.tldr-text{font-size:13px;color:#166534;line-height:1.6}
+
+.abstract-text{font-size:13px;color:#666;line-height:1.7;margin:8px 0;font-family:'Source Serif 4',Georgia,serif;padding:10px 14px;background:#fafaf8;border-radius:8px;border:1px solid #e8e5e0}
+.toggle-abs{font-size:12px;color:#6366f1;background:none;border:none;cursor:pointer;font-weight:600;padding:0;margin-top:6px}
+.p-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ai-btn{font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:7px 16px;border-radius:8px;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(99,102,241,.25);transition:all .2s}
+.ai-btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(99,102,241,.3)}
+.ai-btn.sel{background:#4f46e5}
+.doi-link{font-size:11px;color:#6366f1;background:#eef2ff;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+.pdf-link{font-size:11px;color:#dc2626;background:#fef2f2;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+.apa-btn{font-size:11px;font-weight:600;padding:6px 12px;border-radius:8px;border:none;cursor:pointer}
+.apa-idle{color:#777;background:#f5f5f5}
+.apa-done{color:#16a34a;background:#f0fdf4}
+
+/* Analysis panel */
+.analysis{background:#fff;border-radius:16px;border:2px solid #6366f1;overflow:hidden;box-shadow:0 8px 32px rgba(99,102,241,.12);margin-bottom:20px;animation:slideUp .3s ease}
+.analysis-header{background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:16px 20px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start}
+.analysis-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.8;margin-bottom:6px}
+.analysis-title{font-size:15px;font-weight:700;line-height:1.3;font-family:'Source Serif 4',Georgia,serif}
+.analysis-meta{font-size:12px;opacity:.75;margin-top:4px}
+.close-btn{background:rgba(255,255,255,.2);border:none;border-radius:8px;color:#fff;padding:6px 10px;cursor:pointer;font-size:14px;font-weight:700}
+.analysis-q{padding:12px 20px;background:#fafaff;border-bottom:1px solid #e8e5e0;display:flex;align-items:center;gap:8px}
+.analysis-q span:first-child{font-size:11px;font-weight:700;color:#6366f1;text-transform:uppercase}
+.analysis-q span:last-child{font-size:13px;color:#444}
+.analysis-body{padding:20px;line-height:1.8;font-size:14.5px;color:#444;font-family:'Source Serif 4',Georgia,serif}
+.analysis-body h2{font-size:17px;font-weight:700;margin:20px 0 8px;color:#1a1a1a;border-bottom:1px solid #eee;padding-bottom:6px}
+.analysis-body h3{font-size:15px;font-weight:700;margin:16px 0 6px;color:#1a1a1a}
+.analysis-body strong{color:#4f46e5}
+.analysis-body ul{padding-left:20px;margin:8px 0}
+.analysis-body li{margin:4px 0}
+
+.followup-area{margin-top:20px;border-top:1px solid #eee;padding-top:16px}
+.followup-label{font-size:12px;font-weight:700;color:#888;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.followup-box{display:flex;gap:8px;background:#f8f8f6;border-radius:10px;padding:4px 4px 4px 14px;border:1px solid #e5e4e0;align-items:center}
+.followup-box input{flex:1;background:none;border:none;outline:none;font-size:14px;padding:10px 0;color:#1a1a1a;font-family:inherit}
+.followup-answer{margin-top:14px;padding:16px;background:#fafaff;border-radius:10px;border:1px solid #e5e4e0;line-height:1.8;font-size:14px;color:#444;font-family:'Source Serif 4',Georgia,serif}
+
+.empty{color:#999;padding:40px 0;text-align:center}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:600px){
+  #home h1{font-size:26px}
+  #home{padding:30px 16px}
+  #resultsArea{padding:16px 12px 40px}
+  .checks{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="goHome()">
+    <div class="logo-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
+    <span class="logo-text">ResearchHub</span>
+    <span class="badge">Verified</span>
+  </div>
+  <span style="font-size:11px;color:#aaa">by Md Mahfujul Islam</span>
+</header>
+
+<div id="main">
+  <div id="home">
+    <div class="hero-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div>
+    <h1>Search. Highlight. Understand.</h1>
+    <p class="sub">Find papers across 200M+ sources. See <span style="background:#fef08a;padding:0 4px;border-radius:3px">highlighted relevant portions</span> instantly. Click any paper for AI-powered deep analysis.</p>
+    <div class="checks"><span>✓ Real citations</span><span>✓ Highlighted matches</span><span>✓ AI analysis</span><span>✓ 100% free</span></div>
+    <div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="homeInput" placeholder="Search papers, topics, research questions..." autocomplete="off"/><button class="sbtn off" id="homeBtn" onclick="doSearch()">Search</button></div>
+    <div class="chips" id="chipsArea"></div>
+  </div>
+
+  <div id="loadingArea"><div class="ld"><div class="spinner"></div><span id="phaseText">Searching...</span></div></div>
+
+  <div id="resultsArea"></div>
+</div>
+
+<script>
+/* ═══════ STATE ═══════ */
+let isLoading = false, currentPapers = [], currentQuery = "", currentKeywords = [], selectedPaperId = null;
+const STOP = new Set(["the","a","an","is","are","was","were","in","on","at","to","for","of","and","or","not","with","from","by","as","it","its","this","that","be","has","have","had","do","does","did","will","would","can","could","should","may","might","what","how","which","who","where","when","why","about","into","through","during","before","after","above","below","between","using","used","based","than","more","most","such","their","them","they","these","those","been","being","each","also","but","if","both","some","any","all","our","we","over","other","new"]);
+
+const SUGGESTIONS = ["transformer attention mechanism","CRISPR cancer gene therapy","large language model hallucination","federated learning privacy","quantum error correction","deep learning medical imaging","reinforcement learning robotics","climate change machine learning"];
+
+/* ═══════ INIT ═══════ */
+document.addEventListener("DOMContentLoaded", () => {
+  const area = document.getElementById("chipsArea");
+  SUGGESTIONS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = s;
+    b.onclick = () => { document.getElementById("homeInput").value = s; doSearch(); };
+    area.appendChild(b);
+  });
+  const inp = document.getElementById("homeInput");
+  inp.addEventListener("input", () => {
+    document.getElementById("homeBtn").className = inp.value.trim() ? "sbtn on" : "sbtn off";
+  });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
+  inp.focus();
+});
+
+function goHome() {
+  document.getElementById("home").style.display = "flex";
+  document.getElementById("loadingArea").style.display = "none";
+  document.getElementById("resultsArea").style.display = "none";
+  selectedPaperId = null;
+  document.getElementById("homeInput").value = "";
+  document.getElementById("homeInput").focus();
+}
+
+function getKeywords(q) {
+  return q.toLowerCase().split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
+}
+
+/* ═══════ HIGHLIGHT ═══════ */
+function highlightText(text, keywords) {
+  if (!keywords.length || !text) return esc(text);
+  const pattern = new RegExp(`(${keywords.map(k => k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join("|")})`, "gi");
+  return esc(text).replace(pattern, '<mark>$1</mark>');
+}
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+function findRelevant(text, keywords, max) {
+  if (!text) return [];
+  const sents = text.match(/[^.!?]+[.!?]+/g) || [text];
+  const scored = sents.map(s => {
+    const lo = s.toLowerCase();
+    let sc = 0;
+    keywords.forEach(k => { const m = lo.match(new RegExp(k, "gi")); if (m) sc += m.length * 2; });
+    return { text: s.trim(), score: sc };
+  });
+  return scored.filter(s => s.score > 0).sort((a, b) => b.score - a.score).slice(0, max || 3);
+}
+
+/* ═══════ FREE APIs ═══════ */
+
+async function searchOpenAlex(query) {
+  try {
+    const r = await fetch(`https://api.openalex.org/works?search=${encodeURIComponent(query)}&per_page=12&sort=relevance_score:desc&select=id,title,authorships,publication_year,primary_location,cited_by_count,doi,open_access,abstract_inverted_index`);
+    if (!r.ok) return [];
+    const d = await r.json();
+    return (d.results || []).map(w => {
+      let abstract = "";
+      if (w.abstract_inverted_index) {
+        const pairs = [];
+        for (const [word, positions] of Object.entries(w.abstract_inverted_index)) {
+          positions.forEach(pos => pairs.push([pos, word]));
+        }
+        pairs.sort((a, b) => a[0] - b[0]);
+        abstract = pairs.map(p => p[1]).join(" ");
+      }
+      return {
+        id: w.id, source: "OpenAlex", title: w.title || "",
+        authors: (w.authorships || []).slice(0, 5).map(a => a.author?.display_name || "").join(", "),
+        year: w.publication_year, abstract,
+        url: w.doi ? `https://doi.org/${w.doi.replace("https://doi.org/","")}` : w.id,
+        doi: w.doi ? w.doi.replace("https://doi.org/", "") : null,
+        citations: w.cited_by_count || 0,
+        journal: w.primary_location?.source?.display_name || "",
+        pdf: w.open_access?.oa_url || null,
+      };
+    });
+  } catch (e) { console.error("OpenAlex error:", e); return []; }
+}
+
+async function searchArxiv(query) {
+  try {
+    const r = await fetch(`https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(query)}&start=0&max_results=8&sortBy=submittedDate&sortOrder=descending`);
+    const txt = await r.text();
+    const xml = new DOMParser().parseFromString(txt, "text/xml");
+    return Array.from(xml.querySelectorAll("entry")).map(e => {
+      const links = Array.from(e.querySelectorAll("link"));
+      const pdfLink = links.find(l => l.getAttribute("title") === "pdf");
+      return {
+        id: "arxiv_" + Math.random().toString(36).slice(2), source: "arXiv",
+        title: e.querySelector("title")?.textContent?.replace(/\n/g, " ").trim() || "",
+        authors: Array.from(e.querySelectorAll("author name")).map(n => n.textContent).join(", "),
+        year: new Date(e.querySelector("published")?.textContent).getFullYear(),
+        abstract: e.querySelector("summary")?.textContent?.trim() || "",
+        url: e.querySelector("id")?.textContent || "", doi: null, citations: null,
+        journal: "arXiv preprint", pdf: pdfLink?.getAttribute("href") || null,
+      };
+    });
+  } catch (e) { console.error("arXiv error:", e); return []; }
+}
+
+async function searchCrossref(query) {
+  try {
+    const r = await fetch(`https://api.crossref.org/works?query=${encodeURIComponent(query)}&rows=8&sort=relevance&select=title,author,published-print,DOI,container-title,abstract,is-referenced-by-count`);
+    const d = await r.json();
+    return (d.message?.items || []).map(p => ({
+      id: "cr_" + (p.DOI || Math.random().toString(36).slice(2)), source: "CrossRef",
+      title: (p.title || [""])[0],
+      authors: (p.author || []).map(a => `${a.given || ""} ${a.family || ""}`).join(", "),
+      year: p["published-print"]?.["date-parts"]?.[0]?.[0] || null,
+      abstract: (p.abstract || "").replace(/<[^>]*>/g, ""),
+      url: `https://doi.org/${p.DOI}`, doi: p.DOI, citations: p["is-referenced-by-count"] || 0,
+      journal: (p["container-title"] || [""])[0], pdf: null,
+    }));
+  } catch (e) { console.error("CrossRef error:", e); return []; }
+}
+
+/* ═══════ SEARCH ═══════ */
+
+async function doSearch(q) {
+  const query = q || document.getElementById("homeInput")?.value?.trim();
+  if (!query || isLoading) return;
+  isLoading = true;
+  currentQuery = query;
+  currentKeywords = getKeywords(query);
+  selectedPaperId = null;
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("resultsArea").style.display = "none";
+  document.getElementById("loadingArea").style.display = "block";
+
+  const phases = ["Searching OpenAlex (200M+ papers)...", "Searching arXiv preprints...", "Searching CrossRef journals...", "Ranking & highlighting results..."];
+  let pi = 0;
+  document.getElementById("phaseText").textContent = phases[0];
+  const pt = setInterval(() => { pi++; if (pi < phases.length) document.getElementById("phaseText").textContent = phases[pi]; }, 1200);
+
+  let errors = [];
+  const results = await Promise.allSettled([
+    searchOpenAlex(query),
+    searchArxiv(query),
+    searchCrossref(query),
+  ]);
+
+  clearInterval(pt);
+
+  let allPapers = [];
+  const sources = ["OpenAlex", "arXiv", "CrossRef"];
+  results.forEach((r, i) => {
+    if (r.status === "fulfilled") { allPapers = allPapers.concat(r.value); }
+    else { errors.push(sources[i]); }
+  });
+
+  // Deduplicate
+  const seen = new Set();
+  const unique = [];
+  for (const p of allPapers) {
+    const key = p.title?.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 50);
+    if (key && key.length > 5 && !seen.has(key)) { seen.add(key); unique.push(p); }
+  }
+
+  // Sort by relevance
+  const kw = currentKeywords;
+  unique.sort((a, b) => {
+    const sa = kw.reduce((s, k) => s + ((a.title + " " + a.abstract).toLowerCase().match(new RegExp(k, "g")) || []).length, 0);
+    const sb = kw.reduce((s, k) => s + ((b.title + " " + b.abstract).toLowerCase().match(new RegExp(k, "g")) || []).length, 0);
+    if (sb !== sa) return sb - sa;
+    return (b.citations || 0) - (a.citations || 0);
+  });
+
+  currentPapers = unique;
+
+  document.getElementById("loadingArea").style.display = "none";
+  renderResults(errors);
+  isLoading = false;
+}
+
+/* ═══════ RENDER ═══════ */
+
+function renderResults(errors) {
+  const area = document.getElementById("resultsArea");
+  area.style.display = "block";
+  const kw = currentKeywords;
+  const papers = currentPapers;
+
+  let html = `
+    <div class="search-box search-sm">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input id="rInput" placeholder="Search again..." onkeydown="if(event.key==='Enter')doSearch(this.value)"/>
+      <button class="sbtn off sbtn-sm" id="rBtn" onclick="doSearch(document.getElementById('rInput').value)">Search</button>
+    </div>
+  `;
+
+  if (errors && errors.length) {
+    html += `<div class="err-msg">⚠️ Some sources failed: ${errors.join(", ")}. Results shown from other sources.</div>`;
+  }
+
+  html += `
+    <div class="stats">
+      <span><strong>${papers.length}</strong> papers for "<em>${esc(currentQuery)}</em>"</span>
+      <span class="kw-badge">Keywords: ${kw.join(", ")}</span>
+    </div>
+    <div id="analysisSlot"></div>
+  `;
+
+  if (papers.length === 0) {
+    html += `<p class="empty">No papers found. Try different or broader keywords.</p>`;
+  } else {
+    papers.forEach((p, i) => {
+      const bc = p.source === "OpenAlex" ? "b-openalex" : p.source === "arXiv" ? "b-arxiv" : p.source === "CrossRef" ? "b-crossref" : "b-semantic";
+      const relevant = findRelevant(p.abstract, kw, 3);
+      const hasHL = relevant.length > 0;
+
+      html += `<div class="paper" id="paper-${i}"><div class="paper-inner"><div class="paper-top">
+        <span class="p-idx">${i + 1}</span><div class="p-body">
+        <div class="p-badges">
+          <span class="src-badge ${bc}">${p.source}</span>
+          ${p.year ? `<span class="p-year">${p.year}</span>` : ""}
+          ${p.citations > 0 ? `<span class="p-cites">⭐ ${p.citations.toLocaleString()} cited</span>` : ""}
+          ${p.pdf ? `<span class="p-pdf-tag">PDF Available</span>` : ""}
+        </div>
+        <a class="p-title" href="${p.url}" target="_blank">${highlightText(p.title, kw)} ↗</a>
+        <p class="p-authors">${esc((p.authors || "").slice(0, 120))}${(p.authors || "").length > 120 ? "..." : ""}</p>
+        ${p.journal ? `<p class="p-journal">${esc(p.journal)}</p>` : ""}`;
+
+      // Highlighted relevant sentences
+      if (hasHL) {
+        html += `<div class="highlight-box"><div class="hl-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>Relevant to your search</div>`;
+        relevant.forEach(s => {
+          html += `<p class="hl-sentence">"...${highlightText(s.text, kw)}..."</p>`;
+        });
+        html += `</div>`;
+      }
+
+      // Abstract toggle
+      if (p.abstract) {
+        html += `<button class="toggle-abs" onclick="toggleAbs(${i})">▸ Show full abstract</button>
+          <div class="abstract-text" id="abs-${i}" style="display:none">${highlightText(p.abstract, kw)}</div>`;
+      }
+
+      // Actions
+      html += `<div class="p-actions">
+        <button class="ai-btn" id="aibtn-${i}" onclick="selectPaper(${i})">🔍 Analyze with AI</button>
+        ${p.doi ? `<a class="doi-link" href="https://doi.org/${p.doi}" target="_blank">DOI ↗</a>` : ""}
+        ${p.pdf ? `<a class="pdf-link" href="${p.pdf}" target="_blank">📄 PDF</a>` : ""}
+        <button class="apa-btn apa-idle" id="apa-${i}" onclick="copyAPA(${i})">📋 APA</button>
+      </div>`;
+
+      html += `</div></div></div></div>`;
+    });
+  }
+
+  area.innerHTML = html;
+
+  // Wire up results input
+  const ri = document.getElementById("rInput");
+  ri.addEventListener("input", () => {
+    document.getElementById("rBtn").className = ri.value.trim() ? "sbtn on sbtn-sm" : "sbtn off sbtn-sm";
+  });
+}
+
+function toggleAbs(i) {
+  const el = document.getElementById(`abs-${i}`);
+  const btn = el.previousElementSibling;
+  if (el.style.display === "none") {
+    el.style.display = "block"; btn.textContent = "▾ Hide full abstract";
+  } else {
+    el.style.display = "none"; btn.textContent = "▸ Show full abstract";
+  }
+}
+
+function copyAPA(i) {
+  const p = currentPapers[i];
+  const apa = `${p.authors} (${p.year}). ${p.title}. ${p.journal}${p.doi ? `. https://doi.org/${p.doi}` : ""}`;
+  navigator.clipboard.writeText(apa);
+  const btn = document.getElementById(`apa-${i}`);
+  btn.className = "apa-btn apa-done"; btn.textContent = "✓ Copied!";
+  setTimeout(() => { btn.className = "apa-btn apa-idle"; btn.textContent = "📋 APA"; }, 2000);
+}
+
+/* ═══════ AI ANALYSIS ═══════ */
+
+async function selectPaper(i) {
+  const paper = currentPapers[i];
+  if (selectedPaperId === i) { selectedPaperId = null; document.getElementById("analysisSlot").innerHTML = ""; unhighlightAll(); return; }
+
+  unhighlightAll();
+  selectedPaperId = i;
+  document.getElementById(`paper-${i}`).classList.add("selected");
+  document.getElementById(`aibtn-${i}`).classList.add("sel");
+  document.getElementById(`aibtn-${i}`).textContent = "✓ Selected — See analysis above ↑";
+
+  const slot = document.getElementById("analysisSlot");
+  slot.innerHTML = `<div class="analysis">
+    <div class="analysis-header">
+      <div>
+        <div class="analysis-label">AI Analysis</div>
+        <div class="analysis-title">${esc(paper.title)}</div>
+        <div class="analysis-meta">${esc((paper.authors||"").slice(0,80))} · ${paper.year || ""}</div>
+      </div>
+      <button class="close-btn" onclick="closeAnalysis()">✕</button>
+    </div>
+    <div class="analysis-q"><span>Your question:</span><span>${esc(currentQuery)}</span></div>
+    <div class="analysis-body" id="analysisBody">
+      <div class="ld"><div class="spinner"></div> Analyzing paper based on your question...</div>
+    </div>
+  </div>`;
+
+  slot.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 2000,
+        system: `You are a research paper analyst. The user searched "${currentQuery}" and selected a paper. Based on the paper details below, provide a clear structured analysis:\n1. How this paper answers their question\n2. Key findings and methods\n3. Limitations\n4. How it connects to the broader field\nUse ## headers and **bold** for key terms. Be specific. If the abstract lacks info, say so honestly.`,
+        messages: [{ role: "user", content: `Question: "${currentQuery}"\n\nPaper: "${paper.title}"\nAuthors: ${paper.authors}\nYear: ${paper.year}\nJournal: ${paper.journal || paper.source}\n${paper.doi ? `DOI: ${paper.doi}` : ""}\n\nAbstract: ${paper.abstract || "No abstract available."}\n\nAnalyze this paper for my question.` }],
+      }),
+    });
+    const data = await res.json();
+    const text = data.content?.filter(b => b.type === "text").map(b => b.text).join("\n") || "Analysis unavailable.";
+    document.getElementById("analysisBody").innerHTML = parseMarkdown(text) + renderFollowUp();
+  } catch (err) {
+    document.getElementById("analysisBody").innerHTML = `<p style="color:#dc2626">Error generating analysis: ${err.message}. The paper details and citations above are still valid — the AI analysis feature requires the Claude artifact environment.</p>` + renderFollowUp();
+  }
+}
+
+function renderFollowUp() {
+  return `<div class="followup-area">
+    <div class="followup-label">Ask a follow-up about this paper</div>
+    <div class="followup-box">
+      <input id="followInput" placeholder="Ask anything about this paper..." onkeydown="if(event.key==='Enter')askFollowUp()"/>
+      <button class="sbtn on sbtn-sm" onclick="askFollowUp()">Ask</button>
+    </div>
+    <div id="followAnswer"></div>
+  </div>`;
+}
+
+async function askFollowUp() {
+  const q = document.getElementById("followInput").value.trim();
+  if (!q || selectedPaperId === null) return;
+  const paper = currentPapers[selectedPaperId];
+  document.getElementById("followAnswer").innerHTML = `<div class="followup-answer"><div class="ld"><div class="spinner"></div> Thinking...</div></div>`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514", max_tokens: 1500,
+        system: "You are analyzing a specific research paper. Answer the user's follow-up question based on the paper details. Use **bold** and ## headers. Be concise and specific.",
+        messages: [{ role: "user", content: `Paper: "${paper.title}" by ${paper.authors} (${paper.year})\nAbstract: ${paper.abstract}\n\nFollow-up question: ${q}` }],
+      }),
+    });
+    const data = await res.json();
+    const text = data.content?.filter(b => b.type === "text").map(b => b.text).join("\n") || "Could not answer.";
+    document.getElementById("followAnswer").innerHTML = `<div class="followup-answer">${parseMarkdown(text)}</div>`;
+  } catch (err) {
+    document.getElementById("followAnswer").innerHTML = `<div class="followup-answer" style="color:#dc2626">Error: ${err.message}</div>`;
+  }
+}
+
+function closeAnalysis() {
+  selectedPaperId = null;
+  document.getElementById("analysisSlot").innerHTML = "";
+  unhighlightAll();
+}
+
+function unhighlightAll() {
+  document.querySelectorAll(".paper.selected").forEach(el => el.classList.remove("selected"));
+  document.querySelectorAll(".ai-btn.sel").forEach(el => { el.classList.remove("sel"); el.textContent = "🔍 Analyze with AI"; });
+}
+
+function parseMarkdown(text) {
+  return text
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^[-*] (.+)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*?<\/li>)/gs, '<ul>$1</ul>')
+    .replace(/\n\n/g, '<br/>')
+    .replace(/\n/g, ' ');
+}
+</script>
+</body>
+</html>
