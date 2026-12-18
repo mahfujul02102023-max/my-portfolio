@@ -31,7 +31,7 @@ const PUBS = [
    au:"<b>Islam, M.M.</b>, Kabir, M.A., Kabir, H., Ahmed, F., &amp; Gafur, M.A.",
    v:"International Letters of Chemistry, Physics and Astronomy", d:"56, 99–103", y:2015, c:2, doi:"10.56431/p-4orq1t", type:"journal", th:"mat"},
 ];
-const THEMES = {bio:["Biomass pretreatment and sugar recovery","var(--gold)"], pol:["Environmental policy and waste management","var(--sage)"], mat:["Composite materials and physics","#8aa39a"]};
+const THEMES = {bio:["Biomass pretreatment and sugar recovery","var(--accent)"], pol:["Environmental policy and waste management","#2a2a2a"], mat:["Composite materials and physics","#dcc78f"]};
 
 function pubStats(){
   const cites = PUBS.map(p=>p.c).sort((a,b)=>b-a);
@@ -41,7 +41,7 @@ function pubStats(){
   $('#stats').innerHTML = [
     [PUBS.length,'research outputs',''],
     [PUBS.filter(p=>p.type==='journal').length,'journal articles',''],
-    [total,'citations on Google Scholar','hot'],
+    [total,'citations on Google Scholar',''],
     [first,'as first or sole author',''],
   ].map(([n,l,c])=>`<div class="stat ${c} reveal"><b data-count="${n}">0</b><span>${l}</span></div>`).join('');
   // citations per paper
@@ -97,8 +97,8 @@ const STORY = [
 ];
 function renderShots(){
   let n = 0;
-  $('#gallery').innerHTML = STORY.map(c=>`<div class="chapter reveal"><span class="chn">${String(++n).padStart(2,'0')}</span><div><b>${esc(c.ch)}</b><span>${esc(c.t)}</span></div></div>
-    <div class="masonry">${c.shots.map(s=>`<figure class="shot reveal" tabindex="0" role="button" style="margin:0"><img alt="${esc(s.b)}" loading="lazy" src="assets/photos/${esc(s.f)}">
+  $('#gallery').innerHTML = STORY.map(c=>`<div class="chapter"><span class="chn">${String(++n).padStart(2,'0')}</span><div><b>${esc(c.ch)}</b><span>${esc(c.t)}</span></div></div>
+    <div class="masonry">${c.shots.map(s=>`<figure class="shot" tabindex="0" role="button"><img alt="${esc(s.b)}" loading="lazy" src="assets/photos/${esc(s.f)}">
     <figcaption class="cap"><b>${esc(s.b)}</b><span>${esc(s.s)}</span></figcaption></figure>`).join('')}</div>`).join('');
   $$('#gallery img').forEach(img=>{
     const shot = img.closest('.shot');
@@ -155,7 +155,7 @@ function renderShelf(){
   $('#books').innerHTML = list.map(b=>{
     const h = hash(b.t+b.a), pal = PAL[b.k][h%PAL[b.k].length];
     const title = b.lang==='bn' ? b.bn : b.t, author = b.lang==='bn' ? b.abn : b.a;
-    return `<div class="book"><div class="cover ${b.lang}" style="background:linear-gradient(160deg,${pal[0]},${pal[1]})">
+    return `<div class="book"><div class="cover ${b.lang}" style="background:${pal[0]}">
       <svg class="m" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">${motif(h)}</svg>
       ${b.s?`<div class="ser" lang="bn">${b.s==='himu'?'হিমু':'মিসির আলি'}</div>`:''}<div class="tt" lang="${b.lang}">${esc(title)}</div><div class="au" lang="${b.lang}">${esc(author)}</div></div>
       <div class="under"><b>${esc(b.t)}</b>${esc(b.a)}${b.s?(b.s==='himu'?' · Himu':' · Misir Ali'):''}</div></div>`;
@@ -186,59 +186,9 @@ function countUp(el){
   requestAnimationFrame(step);
 }
 
-/* split section titles into words for the mask reveal */
-function splitWords(el){
-  const walk = node=>{
-    [...node.childNodes].forEach(ch=>{
-      if(ch.nodeType===3){
-        const frag=document.createDocumentFragment();
-        ch.textContent.split(/(\s+)/).forEach(part=>{
-          if(!part) return;
-          if(/^\s+$/.test(part)){frag.append(part);return}
-          const w=document.createElement('span');w.className='w';
-          const i=document.createElement('span');i.textContent=part;w.append(i);frag.append(w);
-        });
-        ch.replaceWith(frag);
-      } else if(ch.nodeType===1) walk(ch);
-    });
-  };
-  walk(el);
-  $$('.w>span',el).forEach((s,i)=>s.style.setProperty('--i',i));
-}
-
-/* hero name: letter-by-letter rise */
-function splitChars(el){
-  let i=0;
-  $$('.ln',el).forEach(ln=>{
-    const parts=[...ln.childNodes];
-    ln.textContent='';
-    parts.forEach(p=>{
-      const host = p.nodeType===1 ? p.cloneNode(false) : null;
-      [...p.textContent].forEach(c=>{
-        const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);
-        s.textContent=c===' '?'\u00a0':c;(host||ln).append(s);
-      });
-      if(host) ln.append(host);
-    });
-  });
-}
-
-/* ---------- boot ---------- */
 function start(){
-  splitChars($('#heroName'));
-  $$('.section-title').forEach(splitWords);
   pubStats(); renderPubs(); renderShots(); renderShelf();
-  observeReveal($$('.reveal, .section-title, .skill-bar-fill, #themes, .panel'));
-
-  // rotating role line
-  const roles=['Waste-to-sugar researcher','Physics educator, eight years','Writer and poet','DOE–INL collaborator'];
-  const rot=$('#rotor'); let ri=0;
-  if(!still) setInterval(()=>{
-    const old=rot.querySelector('span'); const nx=document.createElement('span');
-    ri=(ri+1)%roles.length; nx.textContent=roles[ri]; nx.className='in'; rot.append(nx);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{nx.className='';old.className='out'}));
-    setTimeout(()=>old.remove(),700);
-  },2600);
+  observeReveal($$('.reveal, .skill-bar-fill, #themes, .panel, .chapter'));
 
   // nav
   $('#burger').addEventListener('click',()=>$('#links').classList.toggle('open'));
@@ -270,16 +220,6 @@ function start(){
   }),{rootMargin:'-40% 0px -45% 0px'});
   $$('.step').forEach(s=>stepObs.observe(s));
 
-  // experience: sticky year follows the card in view
-  const yy=$('#yy'), yl=$('#yl');
-  const expObs=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return;
-    const d=$('.exp-date',e.target).textContent; const m=d.match(/\d{4}/);
-    if(m) yy.textContent=m[0]; yl.textContent=$('.exp-org',e.target).textContent;
-    $$('.exp-card').forEach(c=>c.classList.toggle('cur',c===e.target));
-  }),{rootMargin:'-45% 0px -45% 0px'});
-  $$('.exp-card').forEach(c=>expObs.observe(c));
-
   // tools overlay
   const ov=$('#overlay'), fr=$('#ovframe');
   $$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{
@@ -298,23 +238,14 @@ function start(){
   $('#booksearch').addEventListener('input',e=>{shelfQ=e.target.value.trim();shelfN=36;renderShelf()});
   $('#moreBooks').addEventListener('click',()=>{shelfN+=36;renderShelf()});
 
-  // scroll-linked motion: progress bar, nav, marquee, hero parallax, photo drift
-  const bar=$('#progress'), nav=$('#nav'), mq=$('#mq'), port=$('#portrait'), orbit=$('#orbit');
+  // the one scroll-linked effect: a thin reading-progress line
+  const bar=$('#progress'), nav=$('#nav');
   let ticking=false;
   const onScroll=()=>{
     ticking=false;
     const y=scrollY, H=document.documentElement.scrollHeight-innerHeight;
-    bar.style.transform=`scaleX(${H>0?y/H:0})`;
-    nav.classList.toggle('solid',y>40);
-    if(still) return;
-    mq.style.transform=`translateX(${-(y*0.35)%1200}px)`;
-    port.style.setProperty('--py',`${y*0.08}px`);
-    port.style.setProperty('--pb',`${-y*0.12}px`);
-    orbit.style.transform=`rotate(${y*0.04}deg)`;
-    $$('.shot.has img').forEach(img=>{
-      const r=img.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
-      img.style.setProperty('--sy',`${((r.top+r.height/2)/innerHeight-.5)*-24}px`);
-    });
+    bar.style.transform=`scaleX(${H>0?Math.min(1,y/H):0})`;
+    nav.classList.toggle('solid',y>8);
   };
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
   onScroll();
