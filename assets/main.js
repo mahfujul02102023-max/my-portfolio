@@ -140,7 +140,7 @@ function motif(n){
   return '<circle cx="50" cy="88" r="40" fill="#fff" opacity=".08"/><circle cx="50" cy="88" r="2" fill="#fff"/>';
 }
 const SHELF_FILTERS = [
-  ["all","All"],["bn","Bangla"],["en","English"],["humayun","Humayun Ahmed"],["himu","Himu series"],["misir","Misir Ali series"],["tagore","Rabindranath Tagore"],["sarat","Sarat Chandra"],
+  ["all","All"],["bn","Bangla"],["en","Sherlock Holmes"],["humayun","Humayun Ahmed"],["himu","Himu series"],["misir","Misir Ali series"],["tagore","Rabindranath Tagore"],["sarat","Sarat Chandra"],
   ["jibanananda","Jibanananda Das"],["sofa","Ahmed Sofa"],["sunil","Sunil Gangopadhyay"],["nazrul","Kazi Nazrul Islam"],["other","More Bangla classics"]
 ];
 let shelfF='all', shelfQ='', shelfN=36;
@@ -161,7 +161,7 @@ function renderShelf(){
       <div class="under"><b>${esc(b.t)}</b>${esc(b.a)}${b.s?(b.s==='himu'?' · Himu':' · Misir Ali'):''}</div></div>`;
   }).join('') || '<p>No book matches that search.</p>';
   const more = $('#moreBooks');
-  more.hidden = all.length <= shelfN;
+  more.hidden = all.length <= shelfN; more.style.display = more.hidden ? "none" : "";
   more.textContent = `Show more (${all.length-list.length} left)`;
   observeReveal($$('#books .book'), 'visible', 0.05);
 }

@@ -36,21 +36,8 @@ window.BOOKS = [
   ["নূরজাহান","Nurjahan","Imdadul Haq Milan","ইমদাদুল হক মিলন"],
   ["মা","Maa","Anisul Hoque","আনিসুল হক"]
  ].map(b=>({bn:b[0],t:b[1],a:b[2],abn:b[3],k:"other",lang:"bn"})),
- // English literature
- ...[
-  ["Hamlet","William Shakespeare"],["Macbeth","William Shakespeare"],["King Lear","William Shakespeare"],["Othello","William Shakespeare"],["Romeo and Juliet","William Shakespeare"],["The Tempest","William Shakespeare"],
-  ["The Canterbury Tales","Geoffrey Chaucer"],["Paradise Lost","John Milton"],["Robinson Crusoe","Daniel Defoe"],["Gulliver's Travels","Jonathan Swift"],
-  ["Pride and Prejudice","Jane Austen"],["Emma","Jane Austen"],["Sense and Sensibility","Jane Austen"],["Frankenstein","Mary Shelley"],
-  ["Jane Eyre","Charlotte Brontë"],["Wuthering Heights","Emily Brontë"],
-  ["Great Expectations","Charles Dickens"],["A Tale of Two Cities","Charles Dickens"],["Oliver Twist","Charles Dickens"],["David Copperfield","Charles Dickens"],
-  ["Middlemarch","George Eliot"],["Tess of the d'Urbervilles","Thomas Hardy"],["Far from the Madding Crowd","Thomas Hardy"],
-  ["The Picture of Dorian Gray","Oscar Wilde"],["Heart of Darkness","Joseph Conrad"],["The Jungle Book","Rudyard Kipling"],["A Passage to India","E. M. Forster"],
-  ["Dubliners","James Joyce"],["Ulysses","James Joyce"],["Mrs Dalloway","Virginia Woolf"],["To the Lighthouse","Virginia Woolf"],
-  ["Brave New World","Aldous Huxley"],["Animal Farm","George Orwell"],["Nineteen Eighty-Four","George Orwell"],["Lord of the Flies","William Golding"],["The Hobbit","J. R. R. Tolkien"],
-  ["The Scarlet Letter","Nathaniel Hawthorne"],["Moby-Dick","Herman Melville"],["Adventures of Huckleberry Finn","Mark Twain"],["The Great Gatsby","F. Scott Fitzgerald"],
-  ["The Old Man and the Sea","Ernest Hemingway"],["The Grapes of Wrath","John Steinbeck"],["Of Mice and Men","John Steinbeck"],["The Catcher in the Rye","J. D. Salinger"],
-  ["To Kill a Mockingbird","Harper Lee"],["Things Fall Apart","Chinua Achebe"]
- ].map(b=>({t:b[0],a:b[1],k:"english",lang:"en"}))
+ // Sherlock Holmes by Arthur Conan Doyle: the four novels and five story collections
+ ...["A Study in Scarlet","The Sign of the Four","The Adventures of Sherlock Holmes","The Memoirs of Sherlock Holmes","The Hound of the Baskervilles","The Return of Sherlock Holmes","The Valley of Fear","His Last Bow","The Case-Book of Sherlock Holmes"].map(t=>({t,a:"Arthur Conan Doyle",k:"english",lang:"en"}))
 ];
 
 /* Humayun Ahmed series. Lists checked against Wikipedia (Misir Ali) and Goodreads (Himu), Dec 2026.
