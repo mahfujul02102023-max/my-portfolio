@@ -155,6 +155,8 @@ function renderShelf(){
   $('#books').innerHTML = list.map(b=>{
     const h = hash(b.t+b.a), pal = PAL[b.k][h%PAL[b.k].length];
     const title = b.lang==='bn' ? b.bn : b.t, author = b.lang==='bn' ? b.abn : b.a;
+    if(b.img) return `<div class="book"><div class="cover photo"><img src="${b.img}" alt="Cover of ${esc(b.t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><div class="tt" lang="en">${esc(b.t)}</div></div>
+      <div class="under"><b>${esc(b.t)}</b>${esc(b.a)}</div></div>`;
     return `<div class="book"><div class="cover ${b.lang}" style="background:${pal[0]}">
       <svg class="m" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">${motif(h)}</svg>
       ${b.s?`<div class="ser" lang="bn">${b.s==='himu'?'হিমু':'মিসির আলি'}</div>`:''}<div class="tt" lang="${b.lang}">${esc(title)}</div><div class="au" lang="${b.lang}">${esc(author)}</div></div>

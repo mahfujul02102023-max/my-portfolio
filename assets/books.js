@@ -13,28 +13,17 @@ window.BOOKS = [
  // Sunil Gangopadhyay
  ...[["সেই সময়","Sei Somoy"],["প্রথম আলো","Prothom Alo"],["পূর্ব-পশ্চিম","Purbo-Paschim"],["অরণ্যের দিনরাত্রি","Aranyer Dinratri"],["প্রতিদ্বন্দ্বী","Pratidwandi"],["একা এবং কয়েকজন","Eka Ebong Koyekjon"],["মনের মানুষ","Moner Manush"],["ভয়ংকর সুন্দর","Bhayankar Sundar"]].map(b=>({bn:b[0],t:b[1],a:"Sunil Gangopadhyay",abn:"সুনীল গঙ্গোপাধ্যায়",k:"sunil",lang:"bn"})),
  // Kazi Nazrul Islam
- ...[["অগ্নিবীণা","Agnibina"],["বাঁধনহারা","Badhonhara"],["মৃত্যুক্ষুধা","Mrityukshudha"],["কুহেলিকা","Kuhelika"],["বিষের বাঁশী","Bisher Banshi"],["সঞ্চিতা","Sanchita"]].map(b=>({bn:b[0],t:b[1],a:"Kazi Nazrul Islam",abn:"কাজী নজরুল ইসলাম",k:"nazrul",lang:"bn"})),
+ ...[["অগ্নিবীণা","Agnibina"],["সঞ্চিতা","Sanchita"]].map(b=>({bn:b[0],t:b[1],a:"Kazi Nazrul Islam",abn:"কাজী নজরুল ইসলাম",k:"nazrul",lang:"bn"})),
  // Other Bangla classics
  ...[
-  ["কপালকুণ্ডলা","Kapalkundala","Bankim Chandra Chattopadhyay","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],["আনন্দমঠ","Anandamath","Bankim Chandra Chattopadhyay","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],["দুর্গেশনন্দিনী","Durgeshnandini","Bankim Chandra Chattopadhyay","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],["বিষবৃক্ষ","Bishabriksha","Bankim Chandra Chattopadhyay","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],
-  ["পথের পাঁচালী","Pather Panchali","Bibhutibhushan Bandyopadhyay","বিভূতিভূষণ বন্দ্যোপাধ্যায়"],["অপরাজিত","Aparajito","Bibhutibhushan Bandyopadhyay","বিভূতিভূষণ বন্দ্যোপাধ্যায়"],["আরণ্যক","Aranyak","Bibhutibhushan Bandyopadhyay","বিভূতিভূষণ বন্দ্যোপাধ্যায়"],["চাঁদের পাহাড়","Chander Pahar","Bibhutibhushan Bandyopadhyay","বিভূতিভূষণ বন্দ্যোপাধ্যায়"],["আদর্শ হিন্দু হোটেল","Adarsha Hindu Hotel","Bibhutibhushan Bandyopadhyay","বিভূতিভূষণ বন্দ্যোপাধ্যায়"],
-  ["পদ্মানদীর মাঝি","Padma Nadir Majhi","Manik Bandopadhyay","মানিক বন্দ্যোপাধ্যায়"],["পুতুলনাচের ইতিকথা","Putul Nacher Itikatha","Manik Bandopadhyay","মানিক বন্দ্যোপাধ্যায়"],
-  ["হাঁসুলী বাঁকের উপকথা","Hansuli Banker Upakatha","Tarashankar Bandyopadhyay","তারাশঙ্কর বন্দ্যোপাধ্যায়"],["গণদেবতা","Ganadevata","Tarashankar Bandyopadhyay","তারাশঙ্কর বন্দ্যোপাধ্যায়"],["কবি","Kobi","Tarashankar Bandyopadhyay","তারাশঙ্কর বন্দ্যোপাধ্যায়"],
-  ["লালসালু","Lalsalu","Syed Waliullah","সৈয়দ ওয়ালীউল্লাহ"],["চাঁদের অমাবস্যা","Chander Amabasya","Syed Waliullah","সৈয়দ ওয়ালীউল্লাহ"],["কাঁদো নদী কাঁদো","Kando Nodi Kando","Syed Waliullah","সৈয়দ ওয়ালীউল্লাহ"],
-  ["সংশপ্তক","Songshoptok","Shahidullah Kaiser","শহীদুল্লা কায়সার"],["সারেং বৌ","Sareng Bou","Shahidullah Kaiser","শহীদুল্লা কায়সার"],
-  ["খোয়াবনামা","Khoabnama","Akhteruzzaman Elias","আখতারুজ্জামান ইলিয়াস"],["চিলেকোঠার সেপাই","Chilekothar Sepai","Akhteruzzaman Elias","আখতারুজ্জামান ইলিয়াস"],
-  ["হাজার বছর ধরে","Hajar Bochor Dhore","Zahir Raihan","জহির রায়হান"],["আরেক ফাল্গুন","Arek Falgun","Zahir Raihan","জহির রায়হান"],
-  ["বিষাদ সিন্ধু","Bishad Sindhu","Mir Mosharraf Hossain","মীর মশাররফ হোসেন"],
-  ["উত্তরাধিকার","Uttoradhikar","Samaresh Majumdar","সমরেশ মজুমদার"],["কালবেলা","Kalbela","Samaresh Majumdar","সমরেশ মজুমদার"],["কালপুরুষ","Kalpurush","Samaresh Majumdar","সমরেশ মজুমদার"],
-  ["দূরবীন","Durbin","Shirshendu Mukhopadhyay","শীর্ষেন্দু মুখোপাধ্যায়"],["পার্থিব","Parthib","Shirshendu Mukhopadhyay","শীর্ষেন্দু মুখোপাধ্যায়"],
-  ["সোনার কেল্লা","Sonar Kella","Satyajit Ray","সত্যজিৎ রায়"],
-  ["আমি তপু","Ami Topu","Muhammed Zafar Iqbal","মুহম্মদ জাফর ইকবাল"],["দীপু নাম্বার টু","Dipu Number Two","Muhammed Zafar Iqbal","মুহম্মদ জাফর ইকবাল"],
-  ["অবরোধবাসিনী","Abarodhbasini","Begum Rokeya","বেগম রোকেয়া"],
-  ["হাঙর নদী গ্রেনেড","Hangor Nodi Grenade","Selina Hossain","সেলিনা হোসেন"],
-  ["বন্দী শিবির থেকে","Bondi Shibir Theke","Shamsur Rahman","শামসুর রাহমান"],
-  ["খেলারাম খেলে যা","Khelaram Khele Ja","Syed Shamsul Haq","সৈয়দ শামসুল হক"],
-  ["নূরজাহান","Nurjahan","Imdadul Haq Milan","ইমদাদুল হক মিলন"],
-  ["মা","Maa","Anisul Hoque","আনিসুল হক"]
+  ["কপালকুণ্ডলা","Kapalkundala","Bankim Chandra Chattopadhyay","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],
+  ["পথের পাঁচালী","Pather Panchali","Bibhutibhushan Bandyopadhyay","বিভূতিভূষণ বন্দ্যোপাধ্যায়"],
+  ["পদ্মানদীর মাঝি","Padma Nadir Majhi","Manik Bandopadhyay","মানিক বন্দ্যোপাধ্যায়"],
+  ["কবি","Kobi","Tarashankar Bandyopadhyay","তারাশঙ্কর বন্দ্যোপাধ্যায়"],
+  ["লালসালু","Lalsalu","Syed Waliullah","সৈয়দ ওয়ালীউল্লাহ"],
+  ["চিলেকোঠার সেপাই","Chilekothar Sepai","Akhteruzzaman Elias","আখতারুজ্জামান ইলিয়াস"],
+  ["হাজার বছর ধরে","Hajar Bochor Dhore","Zahir Raihan","জহির রায়হান"],
+  ["কালবেলা","Kalbela","Samaresh Majumdar","সমরেশ মজুমদার"]
  ].map(b=>({bn:b[0],t:b[1],a:b[2],abn:b[3],k:"other",lang:"bn"})),
  // Sherlock Holmes by Arthur Conan Doyle: the four novels and five story collections
  ...["A Study in Scarlet","The Sign of the Four","The Adventures of Sherlock Holmes","The Memoirs of Sherlock Holmes","The Hound of the Baskervilles","The Return of Sherlock Holmes","The Valley of Fear","His Last Bow","The Case-Book of Sherlock Holmes"].map(t=>({t,a:"Arthur Conan Doyle",k:"english",lang:"en"}))
@@ -50,4 +39,19 @@ window.BOOKS = [
     window.BOOKS.push({bn, t, a:"Humayun Ahmed", abn:"হুমায়ূন আহমেদ", k:"humayun", lang:"bn", s});
   });
   tag(H, "himu"); tag(M, "misir");
+})();
+
+/* Real first-edition covers (public domain, Wikimedia Commons), checked by eye against each title, Dec 2026.
+   Books without a matching real cover keep the drawn title card. */
+(function(){
+  const W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+  const C = {
+    "A Study in Scarlet": W+"f/fe/A_Study_in_Scarlet_from_Beeton%27s_Christmas_Annual_1887.jpg/330px-A_Study_in_Scarlet_from_Beeton%27s_Christmas_Annual_1887.jpg",
+    "The Sign of the Four": W+"a/af/%22The_Sign_of_the_Four%22_in_Lippincott%E2%80%99s_Monthly_Magazine_%281890%29.jpg/330px-%22The_Sign_of_the_Four%22_in_Lippincott%E2%80%99s_Monthly_Magazine_%281890%29.jpg",
+    "The Adventures of Sherlock Holmes": W+"b/b9/Adventures_of_sherlock_holmes.jpg/330px-Adventures_of_sherlock_holmes.jpg",
+    "The Memoirs of Sherlock Holmes": "https://upload.wikimedia.org/wikipedia/commons/b/be/Memoirs_of_sherlock_holmes.jpg",
+    "The Hound of the Baskervilles": W+"3/3b/Cover_%28Hound_of_Baskervilles%2C_1902%29.jpg/330px-Cover_%28Hound_of_Baskervilles%2C_1902%29.jpg",
+    "His Last Bow": W+"3/3c/His_Last_Bow_1917_cover.jpg/330px-His_Last_Bow_1917_cover.jpg"
+  };
+  window.BOOKS.forEach(b=>{ if(b.k==="english" && C[b.t]) b.img = C[b.t]; });
 })();
