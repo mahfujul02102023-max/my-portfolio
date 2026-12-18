@@ -385,3 +385,12 @@ footer{padding:30px 0 40px;color:var(--dim);font-size:14px;border-top:1px solid 
 .ps-titles a{font:500 15px var(--f-bn);color:#eaf0e6;text-decoration:none;padding:6px 12px;border:1px solid rgba(234,240,230,.22);border-radius:99px;transition:background .2s,color .2s}
 .ps-titles a:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
 .cover .ser{position:absolute;bottom:36px;left:20px;font:600 11px var(--f-bn);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);padding:2px 8px;border-radius:99px;z-index:2}
+
+.writing-strip{margin-top:28px}
+.ws-label{font:600 13px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:10px}
+.article-card{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:24px 26px;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+.article-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.ac-meta{font-size:13px;color:var(--dim);margin-bottom:8px}
+.ac-title{font:700 24px var(--f-bn-serif);line-height:1.4;margin:0 0 10px}
+.ac-desc{color:var(--dim);font-size:15px;margin:0 0 12px}
+.ac-go{font:600 14px var(--f-body);color:var(--gold-ink)}
