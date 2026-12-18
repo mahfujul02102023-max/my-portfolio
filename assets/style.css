@@ -372,3 +372,16 @@ footer{padding:30px 0 40px;color:var(--dim);font-size:14px;border-top:1px solid 
 }
 
 .glu{transform-box:fill-box}
+
+/* poetry */
+.poem-link{display:inline-block;margin-top:12px;font:600 14px var(--f-body);color:var(--gold-ink);text-decoration:none}
+.poem-link:hover{text-decoration:underline}
+.poem-strip{margin-top:28px;background:var(--deep);color:#eaf0e6;border-radius:var(--r);padding:26px 28px}
+.ps-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:16px}
+.ps-head .ps-bn{font:700 26px var(--f-bn-serif);color:#fff}
+.ps-head span:not(.ps-bn){color:#cfe0d6;font-size:14px;flex:1;min-width:180px}
+.ps-head .btn{border-color:var(--gold);color:var(--gold)}
+.ps-titles{display:flex;flex-wrap:wrap;gap:8px}
+.ps-titles a{font:500 15px var(--f-bn);color:#eaf0e6;text-decoration:none;padding:6px 12px;border:1px solid rgba(234,240,230,.22);border-radius:99px;transition:background .2s,color .2s}
+.ps-titles a:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.cover .ser{position:absolute;bottom:36px;left:20px;font:600 11px var(--f-bn);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);padding:2px 8px;border-radius:99px;z-index:2}

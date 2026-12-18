@@ -52,3 +52,15 @@ window.BOOKS = [
   ["To Kill a Mockingbird","Harper Lee"],["Things Fall Apart","Chinua Achebe"]
  ].map(b=>({t:b[0],a:b[1],k:"english",lang:"en"}))
 ];
+
+/* Humayun Ahmed series. Lists checked against Wikipedia (Misir Ali) and Goodreads (Himu), Dec 2026.
+   Books already on the shelf get a series tag; the rest are added. */
+(function(){
+  const H = [["ময়ূরাক্ষী", "Mayurakkhi"], ["দরজার ওপাশে", "Dorjar Opashe"], ["হিমু", "Himu"], ["পারাপার", "Parapar"], ["এবং হিমু...", "Ebong Himu"], ["হিমুর হাতে কয়েকটি নীলপদ্ম", "Himur Hate Koyekti Nilpoddo"], ["হিমুর দ্বিতীয় প্রহর", "Himur Ditiyo Prohor"], ["হিমুর রূপালী রাত্রি", "Himur Rupali Ratri"], ["একজন হিমু কয়েকটি ঝিঁ ঝিঁ পোকা", "Ekjon Himu Koyekti Jhi Jhi Poka"], ["তোমাদের এই নগরে", "Tomader Ei Nogore"], ["চলে যায় বসন্তের দিন", "Chole Jay Bosonter Din"], ["সে আসে ধীরে", "Se Ashe Dhire"], ["আঙুল কাটা জগলু", "Angul Kata Joglu"], ["হলুদ হিমু কালো র\u200d্যাব", "Holud Himu Kalo RAB"], ["আজ হিমুর বিয়ে", "Aj Himur Biye"], ["হিমু রিমান্ডে", "Himu Remande"], ["হিমুর মধ্যদুপুর", "Himur Moddhodupur"], ["হিমুর নীল জোছনা", "Himur Nil Jochona"], ["হিমুর আছে জল", "Himur Ache Jol"], ["হিমু এবং একটি রাশিয়ান পরী", "Himu Ebong Ekti Russian Pori"], ["হিমু এবং হার্ভার্ড Ph.D. বল্টু ভাই", "Himu Ebong Harvard PhD Boltu Bhai"], ["হিমুর একান্ত সাক্ষাৎকার ও অন্যান্য", "Himur Ekanto Sakkhatkar O Onnanno"], ["হিমুর বাবার কথামালা", "Himur Babar Kothamala"]], M = [["দেবী", "Debi"], ["নিশীথিনী", "Nishithini"], ["অন্যভুবন", "Onnobhubon"], ["নিষাদ", "Nishad"], ["বৃহন্নলা", "Brihonnola"], ["ভয়", "Bhoy"], ["বিপদ", "Bipod"], ["অনীশ", "Onish"], ["আমি এবং আমরা", "Ami Ebong Amra"], ["মিসির আলির অমীমাংসিত রহস্য", "Misir Alir Omimangshito Rohossho"], ["আমিই মিসির আলি", "Amii Misir Ali"], ["বাঘবন্দি মিসির আলি", "Baghbondi Misir Ali"], ["হরতন ইশকাপন", "Horoton Ishkapon"], ["মিসির আলির চশমা", "Misir Alir Choshma"], ["কহেন কবি কালিদাস", "Kohen Kobi Kalidas"], ["তন্দ্রাবিলাস", "Tondrabilash"], ["মিসির আলি! আপনি কোথায়?", "Misir Ali! Apni Kothay?"], ["মিসির আলি UNSOLVED", "Misir Ali Unsolved"], ["পুফি", "Pufi"], ["যখন নামিবে আঁধার", "Jokhon Namibe Adhar"]];
+  const tag = (list, s) => list.forEach(([bn,t])=>{
+    const old = window.BOOKS.find(b=>b.k==="humayun" && b.bn===bn);
+    if(old){ old.s = s; return; }
+    window.BOOKS.push({bn, t, a:"Humayun Ahmed", abn:"হুমায়ূন আহমেদ", k:"humayun", lang:"bn", s});
+  });
+  tag(H, "himu"); tag(M, "misir");
+})();

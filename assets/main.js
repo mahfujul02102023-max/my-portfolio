@@ -82,12 +82,14 @@ const STORY = [
     {f:"sylhet-friends.jpg", b:"A trip to Sylhet", s:"With my best friends. Today three of us live in the USA and one in Canada."},
   ]},
   {ch:"United States", t:"The PhD years in Idaho", shots:[
-    {f:"natural-resources-building.jpg", b:"My second home", s:"The Department of Physics at the University of Idaho, where my PhD journey began."},
+    {f:"natural-resources-building.jpg", b:"My second home", s:"The College of Natural Resources at the University of Idaho, where my PhD journey began."},
     {f:"campus-road.jpg", b:"The road to campus", s:"I walk this road almost every day, and I fall for it a little more each time."},
     {f:"uidaho-idaho-falls-lab.jpg", b:"On the cover", s:"This lab photo became the cover image of the University of Idaho Idaho Falls Facebook page."},
+    {f:"inl-sampling.jpg", b:"Collecting samples for INL", s:"Sorting campus waste into samples for my work with Idaho National Laboratory."},
+    {f:"inl-desk-idaho-falls.jpg", b:"My desk in Idaho Falls", s:"Where I work with Idaho National Laboratory."},
     {f:"potluck.jpg", b:"Potluck with my professors and colleagues", s:"Good food and good company with my research community."},
     {f:"aiche-boston-2025.jpg", b:"AIChE Annual Meeting, Boston 2025", s:"I presented my poster here. It was the most memorable day of my life."},
-    {f:"harvard-yard.jpg", b:"Harvard University", s:"A short visit to Harvard Yard."},
+    {f:"harvard-statue.jpg", b:"Harvard University", s:"A short visit to Harvard, beside the John Harvard statue."},
     {f:"mit-dome.jpg", b:"MIT", s:"A short visit to MIT and its Great Dome."},
     {f:"asabe-oral-talk.jpg", b:"Oral presentation at ASABE 2026", s:"Presenting my biomass blending research at the ASABE Annual International Meeting."},
     {f:"july-4-2026.jpg", b:"Independence Day 2026", s:"Celebrating the Fourth of July with the community."},
@@ -138,13 +140,13 @@ function motif(n){
   return '<circle cx="50" cy="88" r="40" fill="#fff" opacity=".08"/><circle cx="50" cy="88" r="2" fill="#fff"/>';
 }
 const SHELF_FILTERS = [
-  ["all","All"],["bn","Bangla"],["en","English"],["humayun","Humayun Ahmed"],["tagore","Rabindranath Tagore"],["sarat","Sarat Chandra"],
+  ["all","All"],["bn","Bangla"],["en","English"],["humayun","Humayun Ahmed"],["himu","Himu series"],["misir","Misir Ali series"],["tagore","Rabindranath Tagore"],["sarat","Sarat Chandra"],
   ["jibanananda","Jibanananda Das"],["sofa","Ahmed Sofa"],["sunil","Sunil Gangopadhyay"],["nazrul","Kazi Nazrul Islam"],["other","More Bangla classics"]
 ];
 let shelfF='all', shelfQ='', shelfN=36;
 function shelfList(){
   const q = shelfQ.toLowerCase();
-  return (window.BOOKS||[]).filter(b=>(shelfF==='all'||b.lang===shelfF||b.k===shelfF) &&
+  return (window.BOOKS||[]).filter(b=>(shelfF==='all'||b.lang===shelfF||b.k===shelfF||b.s===shelfF) &&
     (!q || [b.t,b.bn,b.a,b.abn].join(' ').toLowerCase().includes(q)));
 }
 function renderShelf(){
@@ -155,8 +157,8 @@ function renderShelf(){
     const title = b.lang==='bn' ? b.bn : b.t, author = b.lang==='bn' ? b.abn : b.a;
     return `<div class="book"><div class="cover ${b.lang}" style="background:linear-gradient(160deg,${pal[0]},${pal[1]})">
       <svg class="m" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">${motif(h)}</svg>
-      <div class="tt" lang="${b.lang}">${esc(title)}</div><div class="au" lang="${b.lang}">${esc(author)}</div></div>
-      <div class="under"><b>${esc(b.t)}</b>${esc(b.a)}</div></div>`;
+      ${b.s?`<div class="ser" lang="bn">${b.s==='himu'?'হিমু':'মিসির আলি'}</div>`:''}<div class="tt" lang="${b.lang}">${esc(title)}</div><div class="au" lang="${b.lang}">${esc(author)}</div></div>
+      <div class="under"><b>${esc(b.t)}</b>${esc(b.a)}${b.s?(b.s==='himu'?' · Himu':' · Misir Ali'):''}</div></div>`;
   }).join('') || '<p>No book matches that search.</p>';
   const more = $('#moreBooks');
   more.hidden = all.length <= shelfN;
