@@ -218,10 +218,12 @@ function start(){
 
   // research story: which step is in view
   const stage=$('#stage');
+  if(stage){
   const stepObs=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){ stage.dataset.step=e.target.dataset.step; $$('.step').forEach(s=>s.classList.toggle('on',s===e.target)); }
   }),{rootMargin:'-40% 0px -45% 0px'});
   $$('.step').forEach(s=>stepObs.observe(s));
+  }
 
   // tools overlay
   const ov=$('#overlay'), fr=$('#ovframe');
