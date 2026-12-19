@@ -71,6 +71,7 @@ function renderPubs(f='all'){
 
 /* ---------- work-life photo slots: drop files into assets/photos with these names ---------- */
 /* Photo story. To add a photo: put it in assets/photos/ and add a line to the right chapter. */
+const DIM = {"aiche-boston-2025.jpg":[960,1280],"asabe-oral-talk.jpg":[889,994],"campus-road.jpg":[1200,675],"diu-campus.jpg":[960,720],"diu-colleagues.jpg":[960,720],"diu-office.jpg":[960,720],"family.jpg":[1000,750],"harvard-statue.jpg":[675,1200],"inl-desk-idaho-falls.jpg":[675,1200],"inl-sampling.jpg":[675,1200],"july-4-2026.jpg":[1050,1400],"mit-dome.jpg":[990,1200],"natural-resources-building.jpg":[1200,725],"potluck.jpg":[900,1200],"sylhet-friends.jpg":[1224,918],"ucb-colleagues.jpg":[1200,900],"ucb-students.jpg":[1081,742],"uidaho-idaho-falls-lab.jpg":[1400,933]};
 const STORY = [
   {ch:"Bangladesh", t:"Where I learned and taught", shots:[
     {f:"family.jpg", b:"Where it all began", s:"My family, the people who started my story."},
@@ -98,7 +99,7 @@ const STORY = [
 function renderShots(){
   let n = 0;
   $('#gallery').innerHTML = STORY.map(c=>`<div class="chapter"><span class="chn">${String(++n).padStart(2,'0')}</span><div><b>${esc(c.ch)}</b><span>${esc(c.t)}</span></div></div>
-    <div class="masonry">${c.shots.map(s=>`<figure class="shot" tabindex="0" role="button"><img alt="${esc(s.b)}" loading="lazy" src="assets/photos/${esc(s.f)}">
+    <div class="masonry">${c.shots.map(s=>`<figure class="shot" tabindex="0" role="button"><img alt="${esc(s.b)}" loading="lazy" src="assets/photos/${esc(s.f)}"${DIM[s.f]?` width="${DIM[s.f][0]}" height="${DIM[s.f][1]}"`:''}>
     <figcaption class="cap"><b>${esc(s.b)}</b><span>${esc(s.s)}</span></figcaption></figure>`).join('')}</div>`).join('');
   $$('#gallery img').forEach(img=>{
     const shot = img.closest('.shot');
