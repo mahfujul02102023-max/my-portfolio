@@ -400,3 +400,6 @@ section.band{background:transparent}
   .plain-list.two-col{columns:1}
   section{padding:36px 0}
 }
+.exp-photo{margin:14px 0 0;max-width:280px}
+.exp-photo img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.exp-photo figcaption{font-size:13.5px;color:var(--dim);margin-top:6px}

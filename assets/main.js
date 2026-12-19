@@ -71,7 +71,7 @@ function renderPubs(f='all'){
 
 /* ---------- work-life photo slots: drop files into assets/photos with these names ---------- */
 /* Photo story. To add a photo: put it in assets/photos/ and add a line to the right chapter. */
-const DIM = {"aiche-boston-2025.jpg":[960,1280],"asabe-oral-talk.jpg":[889,994],"campus-road.jpg":[1200,675],"diu-campus.jpg":[960,720],"diu-colleagues.jpg":[960,720],"diu-office.jpg":[960,720],"family.jpg":[1000,750],"harvard-statue.jpg":[675,1200],"inl-desk-idaho-falls.jpg":[675,1200],"inl-sampling.jpg":[675,1200],"july-4-2026.jpg":[1050,1400],"mit-dome.jpg":[990,1200],"natural-resources-building.jpg":[1200,725],"potluck.jpg":[900,1200],"sylhet-friends.jpg":[1224,918],"ucb-colleagues.jpg":[1200,900],"ucb-students.jpg":[1081,742],"uidaho-idaho-falls-lab.jpg":[1400,933]};
+const DIM = {"paris-arc-de-triomphe.jpg":[1080,810],"aiche-boston-2025.jpg":[960,1280],"asabe-oral-talk.jpg":[889,994],"campus-road.jpg":[1200,675],"diu-campus.jpg":[960,720],"diu-colleagues.jpg":[960,720],"diu-office.jpg":[960,720],"family.jpg":[1000,750],"harvard-statue.jpg":[675,1200],"inl-desk-idaho-falls.jpg":[675,1200],"inl-sampling.jpg":[675,1200],"july-4-2026.jpg":[1050,1400],"mit-dome.jpg":[990,1200],"natural-resources-building.jpg":[1200,725],"potluck.jpg":[900,1200],"sylhet-friends.jpg":[1224,918],"ucb-colleagues.jpg":[1200,900],"ucb-students.jpg":[1081,742],"uidaho-idaho-falls-lab.jpg":[1400,933]};
 const STORY = [
   {ch:"Bangladesh", t:"Where I learned and taught", shots:[
     {f:"family.jpg", b:"Where it all began", s:"My family, the people who started my story."},
@@ -81,6 +81,9 @@ const STORY = [
     {f:"ucb-colleagues.jpg", b:"Universal College Bangladesh", s:"With my former colleagues at Universal College Bangladesh."},
     {f:"ucb-students.jpg", b:"With my students", s:"A wonderful day with my students at Universal College Bangladesh."},
     {f:"sylhet-friends.jpg", b:"A trip to Sylhet", s:"With my best friends. Today three of us live in the USA and one in Canada."},
+  ]},
+  {ch:"France", t:"Research internship in Paris, 2013", shots:[
+    {f:"paris-arc-de-triomphe.jpg", b:"Paris", s:"At the Arc de Triomphe."},
   ]},
   {ch:"United States", t:"The PhD years in Idaho", shots:[
     {f:"natural-resources-building.jpg", b:"My second home", s:"The College of Natural Resources at the University of Idaho, where my PhD journey began."},
