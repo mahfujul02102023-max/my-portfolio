@@ -403,3 +403,22 @@ section.band{background:transparent}
 .exp-photo{margin:14px 0 0;max-width:280px}
 .exp-photo img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .exp-photo figcaption{font-size:13.5px;color:var(--dim);margin-top:6px}
+
+/* ---------- tools: the one coloured section ---------- */
+#tools{background:linear-gradient(180deg,#fffaf3 0%,#f3f8ff 100%)}
+#tools .section-title{border-bottom-color:#111}
+#tools .tool-note{background:#fff;border-left-color:#c2410c}
+.tool{--c:#111;--d:#111;--t:#fff;--v:#f4f4f4;background:var(--t);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-top:5px solid var(--c);border-radius:10px;overflow:hidden}
+.tool .viz{background:var(--v);border-radius:0}
+.tool .body{padding:18px 22px 22px}
+.tool .tag{display:inline-block;align-self:flex-start;background:var(--c);color:#fff;padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:.1em}
+.tool h3{color:var(--d)}
+.tool .sub{color:var(--d);font-weight:500}
+.tool .proto{border-left-color:var(--c)}
+.tool .btn.solid{background:var(--d);border-color:var(--d);color:#fff}
+.tool .btn:not(.solid){border-color:var(--d);color:var(--d);background:#fff}
+.tool .btn:not(.solid):hover{background:var(--d);color:#fff}
+.t-sugar{--c:#ea580c;--d:#9a3412;--t:#fff7ed;--v:#ffedd5}
+.t-hub{--c:#2563eb;--d:#1e40af;--t:#eff6ff;--v:#dbeafe}
+.t-plant{--c:#16a34a;--d:#166534;--t:#f0fdf4;--v:#dcfce7}
+.t-atlas{--c:#7c3aed;--d:#5b21b6;--t:#faf5ff;--v:#ede9fe}
