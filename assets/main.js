@@ -31,7 +31,7 @@ const PUBS = [
    au:"<b>Islam, M.M.</b>, Kabir, M.A., Kabir, H., Ahmed, F., &amp; Gafur, M.A.",
    v:"International Letters of Chemistry, Physics and Astronomy", d:"56, 99–103", y:2015, c:2, doi:"10.56431/p-4orq1t", type:"journal", th:"mat"},
 ];
-const THEMES = {bio:["Biomass pretreatment and sugar recovery","var(--accent)"], pol:["Environmental policy and waste management","#2a2a2a"], mat:["Composite materials and physics","#dcc78f"]};
+const THEMES = {bio:["Biomass pretreatment and sugar recovery","var(--accent)"], pol:["Environmental policy and waste management","#2a2a2a"], mat:["Composite materials and physics","#9a9a9a"]};
 
 function pubStats(){
   const cites = PUBS.map(p=>p.c).sort((a,b)=>b-a);
@@ -125,11 +125,15 @@ function renderShots(){
 
 /* ---------- reading shelf ---------- */
 const PAL = {
-  tagore:[["#1f4e5f","#0d2a33"],["#6b3e26","#2b170c"]], humayun:[["#c2462e","#6d1f12"],["#2d5a8a","#132a45"],["#e0a030","#7a4b05"]],
-  sarat:[["#7b2d3b","#3a0f18"],["#4d6b3c","#1f2f17"]], jibanananda:[["#3e5c4f","#16271f"],["#5b5f86","#24263f"]],
-  sofa:[["#8a5a2b","#3d240c"],["#30475e","#101e2c"]], sunil:[["#9c3d54","#45151f"],["#2f6f73","#0f3235"]],
-  nazrul:[["#b33a1e","#4f1307"],["#7a6a1d","#332b05"]], other:[["#3d6b5a","#142a22"],["#6a4a7c","#2a1a33"],["#8c6a2a","#3b2a0a"],["#2e4f6e","#0f1f2e"]],
-  english:[["#22313f","#0b1219"],["#5d2a2a","#240c0c"],["#2f5e4e","#0f241c"],["#4a3f6b","#1b1530"],["#7a5c1e","#2e2105"]]
+  tagore:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  humayun:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  sarat:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  jibanananda:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  sofa:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  sunil:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  nazrul:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  other:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]],
+  english:[["#2b2b2b","#0d0d0d"],["#4a4a4a","#1a1a1a"],["#1c1c1c","#000000"],["#5c5c5c","#262626"]]
 };
 const hash = s => [...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 function motif(n){
@@ -263,3 +267,16 @@ function start(){
 }
 start();
 }
+
+// Show more for long lists (faculty-page style)
+document.querySelectorAll('[data-more]').forEach(box=>{
+  const n=+box.dataset.more, kids=[...box.children];
+  if(kids.length<=n) return;
+  kids.slice(n).forEach(k=>k.classList.add('is-extra'));
+  const btn=document.createElement('button');
+  btn.className='btn more-btn'; btn.type='button';
+  const label=()=>box.classList.contains('show-all')?'Show less':`Show more (${kids.length-n})`;
+  btn.textContent=label();
+  btn.addEventListener('click',()=>{box.classList.toggle('show-all');btn.textContent=label();});
+  box.after(btn);
+});
