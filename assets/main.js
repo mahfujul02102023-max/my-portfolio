@@ -194,7 +194,7 @@ function countUp(el){
 }
 
 function start(){
-  pubStats(); renderPubs(); renderShots(); renderShelf();
+  pubStats(); renderPubs(); renderShots(); if($('#books')) renderShelf();
   observeReveal($$('.reveal, .skill-bar-fill, #themes, .panel, .chapter'));
 
   // nav
@@ -240,12 +240,14 @@ function start(){
   addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))closeOv()});
 
   // reading shelf controls
+  if($('#books')){
   $('#shelffilt').innerHTML = SHELF_FILTERS.map(([k,l],i)=>`<button class="chip${i?'':' on'}" data-k="${k}">${l}</button>`).join('');
   $$('#shelffilt .chip').forEach(c=>c.addEventListener('click',()=>{
     $$('#shelffilt .chip').forEach(x=>x.classList.toggle('on',x===c)); shelfF=c.dataset.k; shelfN=36; renderShelf();
   }));
-  $('#booksearch').addEventListener('input',e=>{shelfQ=e.target.value.trim();shelfN=36;renderShelf()});
-  $('#moreBooks').addEventListener('click',()=>{shelfN+=36;renderShelf()});
+  $('#booksearch')&&$('#booksearch').addEventListener('input',e=>{shelfQ=e.target.value.trim();shelfN=36;renderShelf()});
+  $('#moreBooks')&&$('#moreBooks').addEventListener('click',()=>{shelfN+=36;renderShelf()});
+  }
 
   // the one scroll-linked effect: a thin reading-progress line
   const bar=$('#progress'), nav=$('#nav');
