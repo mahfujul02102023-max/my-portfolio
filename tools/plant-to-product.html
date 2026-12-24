@@ -35,6 +35,7 @@ a{color:inherit;text-underline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 .muted{color:var(--soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -283,7 +284,7 @@ sup.r button:hover{background:var(--leaf);color:var(--on-leaf)}
 .srcs a{overflow-wrap:anywhere}
 .srcs li.flash{background:var(--hl)}
 
-.research{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
 .rcard{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;background:var(--card);display:flex;flex-direction:column;gap:6px}
 .rcard .yr{font-family:Newsreader,serif;font-weight:600;font-size:15px;color:var(--soft);display:inline-flex;align-items:center;gap:8px}
 .rcard .yr::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gc)}
@@ -546,7 +547,7 @@ function drawPlant(p){
   </div></section>
   <section class="band tint" style="--gc:${c}" id="resSec"><div class="wrap">
     <div class="head-row"><h2>Recent research, 2022 to 2026</h2><p class="muted">Peer-reviewed papers on turning ${esc(p.name.toLowerCase())} or its leftovers into products. Lab results are not yet products you can buy.</p></div>
-    <div class="research">${p.recent.map(r=>`<article class="rcard"><span class="yr">${esc(r.year)}</span><span class="ti">${esc(r.title)}</span><span class="jr">${esc(r.authors)}, <i>${esc(r.journal)}</i></span><span>${esc(r.finding)}</span><a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">doi.org/${esc(r.doi)}</a></article>`).join('')}</div>
+    <div class="papers">${p.recent.map(r=>`<article class="rcard"><span class="yr">${esc(r.year)}</span><span class="ti">${esc(r.title)}</span><span class="jr">${esc(r.authors)}, <i>${esc(r.journal)}</i></span><span>${esc(r.finding)}</span><a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">doi.org/${esc(r.doi)}</a></article>`).join('')}</div>
   </div></section>
   <section class="band" id="srcSec"><div class="wrap">
     <h2>Sources for ${esc(p.name.toLowerCase())}</h2>
